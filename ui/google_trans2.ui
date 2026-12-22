@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>600</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>한줄 번역기 - Glassmorphism</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #1e1b4b,
+        stop:0.45 #312e81,
+        stop:0.75 #0f766e,
+        stop:1 #134e4a
+    );
+}
+
+QWidget#centralwidget {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 rgba(99, 102, 241, 0.35),
+        stop:0.5 rgba(56, 189, 248, 0.20),
+        stop:1 rgba(16, 185, 129, 0.30)
+    );
+}
+
+QLabel {
+    color: rgba(255, 255, 255, 0.92);
+    background: transparent;
+    font-family: &quot;Malgun Gothic&quot;, &quot;Apple SD Gothic Neo&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+QLabel#label {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    padding: 4px 12px;
+}
+
+QLabel#label_2, QLabel#label_3, QLabel#label_4, QLabel#label_5 {
+    color: rgba(224, 242, 254, 0.95);
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+QLineEdit#kor_input {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 11pt;
+    selection-background-color: rgba(56, 189, 248, 0.45);
+}
+
+QLineEdit#kor_input:focus {
+    background-color: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(125, 211, 252, 0.85);
+}
+
+QTextEdit#eng_output, QTextEdit#jpa_output, QTextEdit#chn_output {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 10.5pt;
+    selection-background-color: rgba(56, 189, 248, 0.45);
+}
+
+QTextEdit#eng_output:hover, QTextEdit#jpa_output:hover, QTextEdit#chn_output:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+}
+
+QPushButton#transBtn {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 rgba(56, 189, 248, 0.55),
+        stop:1 rgba(99, 102, 241, 0.65)
+    );
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 10.5pt;
+}
+
+QPushButton#transBtn:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 rgba(56, 189, 248, 0.75),
+        stop:1 rgba(99, 102, 241, 0.85)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+QPushButton#transBtn:pressed {
+    background-color: rgba(79, 70, 229, 0.75);
+}
+
+QPushButton#initBtn {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 10.5pt;
+}
+
+QPushButton#initBtn:hover {
+    background-color: rgba(244, 63, 94, 0.32);
+    border: 1px solid rgba(251, 113, 133, 0.65);
+    color: #ffffff;
+}
+
+QPushButton#initBtn:pressed {
+    background-color: rgba(225, 29, 72, 0.45);
+}
+
+QMenuBar {
+    background-color: rgba(15, 23, 42, 0.45);
+    color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+QMenuBar::item:selected {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+QStatusBar {
+    background-color: rgba(15, 23, 42, 0.45);
+    color: rgba(255, 255, 255, 0.75);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>210</x>
+      <y>20</y>
+      <width>200</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>구글 한줄 번역기</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_2">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>80</y>
+      <width>56</width>
+      <height>12</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>한국어</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="kor_input">
+    <property name="geometry">
+     <rect>
+      <x>41</x>
+      <y>99</y>
+      <width>411</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="placeholderText">
+     <string>번역할 한국어 한 줄을 입력하세요...</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="transBtn">
+    <property name="geometry">
+     <rect>
+      <x>460</x>
+      <y>100</y>
+      <width>101</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>번 역</string>
+    </property>
+   </widget>
+   <widget class="QTextEdit" name="eng_output">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>210</y>
+      <width>521</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="readOnly">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_3">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>190</y>
+      <width>56</width>
+      <height>12</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>영어</string>
+    </property>
+   </widget>
+   <widget class="QTextEdit" name="jpa_output">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>343</y>
+      <width>521</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="readOnly">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_4">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>323</y>
+      <width>56</width>
+      <height>12</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>일본어</string>
+    </property>
+   </widget>
+   <widget class="QTextEdit" name="chn_output">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>470</y>
+      <width>521</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="readOnly">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_5">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>450</y>
+      <width>56</width>
+      <height>12</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>중국어</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="initBtn">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>580</y>
+      <width>131</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>초기화</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>600</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

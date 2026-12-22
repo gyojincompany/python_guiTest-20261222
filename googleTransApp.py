@@ -7,7 +7,7 @@ import asyncio
 import googletrans # 구글 번역 라이브러리
 from googletrans import Translator
 
-form_class = uic.loadUiType("ui/google_trans.ui")[0]
+form_class = uic.loadUiType("ui/google_trans2.ui")[0]
 # Qt Designer 로 만든 ui 파일 불러오기
 
 class GoogleTransApp(QMainWindow, form_class):
