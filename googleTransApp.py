@@ -18,25 +18,40 @@ class GoogleTransApp(QMainWindow, form_class):
         self.setWindowIcon(QIcon("img/google.png")) # 윈도우 아이콘 이미지 설정
         self.statusBar().showMessage("Google Trans Application VER 1.0.0") # 상태표시줄
         self.transBtn.clicked.connect(self.translate) # 이벤트 핸들러와 버튼 연결
-        self.trans = googletrans.Translator()
+        self.initBtn.clicked.connect(self.init_input)
+
 
     def translate(self):
         # 사용자가 입력한 문자열 가져오기
         kor_txt = self.kor_input.text()
 
+        if (kor_txt == ""):
+            QMessageBox.warning(self, "경고!","번역할 문장은 필수 입력사항입니다.")
+            return
+
         # 번역 결과 튜플
         trans_result = asyncio.run(self.translate_text(kor_txt))
+        print(trans_result)
 
         self.eng_output.setText(trans_result[0])
         self.jpa_output.setText(trans_result[1])
         self.chn_output.setText(trans_result[2])
 
     async def translate_text(self, kor_txt):
-        result1 = await self.trans.translate(kor_txt, dest="en")
-        result2 = await self.trans.translate(kor_txt, dest="ja")
-        result3 = await self.trans.translate(kor_txt, dest="zh-cn")
 
-        return (result1.text, result2.text, result3.text)
+        # Translator 객체를 번역할 때마다 새로 생성
+        async with Translator() as trans:
+            result1 = await trans.translate(kor_txt, dest="en")
+            result2 = await trans.translate(kor_txt, dest="ja")
+            result3 = await trans.translate(kor_txt, dest="zh-cn")
+
+            return (result1.text, result2.text, result3.text)
+
+    def init_input(self):
+        self.kor_input.clear()
+        self.eng_output.clear()
+        self.jpa_output.clear()
+        self.chn_output.clear()
 
 
 if __name__ == '__main__':
