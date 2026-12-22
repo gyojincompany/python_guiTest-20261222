@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>560</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>나의 메모장</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow {
+    background-color: #F1F5F9;
+}
+QWidget#centralwidget {
+    background-color: #F1F5F9;
+    font-family: "맑은 고딕";
+}
+QLabel {
+    color: #334155;
+}
+QLabel#mainTitle {
+    color: #1E293B;
+    font-size: 25px;
+    font-weight: bold;
+}
+QLabel#subTitle {
+    color: #64748B;
+    font-size: 12px;
+}
+QLabel#titleLabel, QLabel#contentLabel {
+    font-size: 13px;
+    font-weight: bold;
+    color: #334155;
+}
+QPushButton {
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px;
+}
+QPushButton#helloBtn {
+    background-color: #2563EB;
+    color: white;
+}
+QPushButton#helloBtn:hover {
+    background-color: #1D4ED8;
+}
+QPushButton#printBtn {
+    background-color: #2563EB;
+    color: white;
+}
+QPushButton#printBtn:hover {
+    background-color: #1D4ED8;
+}
+QPushButton#initBtn {
+    background-color: #E2E8F0;
+    color: #334155;
+}
+QPushButton#initBtn:hover {
+    background-color: #CBD5E1;
+}
+QLabel#helloLabel {
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    color: #1D4ED8;
+    font-size: 14px;
+    font-weight: bold;
+}
+QLineEdit, QTextEdit {
+    background-color: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 9px;
+    color: #1E293B;
+    font-size: 13px;
+    selection-background-color: #93C5FD;
+}
+QLineEdit:focus, QTextEdit:focus {
+    border: 2px solid #3B82F6;
+}
+QStatusBar {
+    background-color: #E2E8F0;
+    color: #64748B;
+}
+   </string>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+
+   <widget class="QLabel" name="mainTitle">
+    <property name="geometry">
+     <rect>
+      <x>35</x>
+      <y>25</y>
+      <width>350</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>MY MEMO</string>
+    </property>
+   </widget>
+
+   <widget class="QLabel" name="subTitle">
+    <property name="geometry">
+     <rect>
+      <x>38</x>
+      <y>65</y>
+      <width>400</width>
+      <height>25</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>간단하고 편리하게 나만의 메모를 작성하세요.</string>
+    </property>
+   </widget>
+
+   <widget class="QPushButton" name="helloBtn">
+    <property name="geometry">
+     <rect>
+      <x>35</x>
+      <y>115</y>
+      <width>125</width>
+      <height>42</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>HELLO 버튼</string>
+    </property>
+   </widget>
+
+   <widget class="QLabel" name="helloLabel">
+    <property name="geometry">
+     <rect>
+      <x>175</x>
+      <y>115</y>
+      <width>350</width>
+      <height>42</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>헬로버튼 출력</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+
+   <widget class="QLabel" name="titleLabel">
+    <property name="geometry">
+     <rect>
+      <x>35</x>
+      <y>190</y>
+      <width>200</width>
+      <height>25</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>메모 제목</string>
+    </property>
+   </widget>
+
+   <widget class="QLineEdit" name="titleInput">
+    <property name="geometry">
+     <rect>
+      <x>35</x>
+      <y>220</y>
+      <width>490</width>
+      <height>43</height>
+     </rect>
+    </property>
+    <property name="placeholderText">
+     <string>제목을 입력하세요.</string>
+    </property>
+   </widget>
+
+   <widget class="QLabel" name="contentLabel">
+    <property name="geometry">
+     <rect>
+      <x>35</x>
+      <y>285</y>
+      <width>200</width>
+      <height>25</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>메모 내용</string>
+    </property>
+   </widget>
+
+   <widget class="QTextEdit" name="contentInput">
+    <property name="geometry">
+     <rect>
+      <x>35</x>
+      <y>315</y>
+      <width>490</width>
+      <height>190</height>
+     </rect>
+    </property>
+    <property name="placeholderText">
+     <string>메모할 내용을 자유롭게 작성하세요.</string>
+    </property>
+   </widget>
+
+   <widget class="QPushButton" name="printBtn">
+    <property name="geometry">
+     <rect>
+      <x>35</x>
+      <y>535</y>
+      <width>235</width>
+      <height>48</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>메모 출력하기</string>
+    </property>
+   </widget>
+
+   <widget class="QPushButton" name="initBtn">
+    <property name="geometry">
+     <rect>
+      <x>290</x>
+      <y>535</y>
+      <width>235</width>
+      <height>48</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>초기화</string>
+    </property>
+   </widget>
+
+  </widget>
+
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>560</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+
+  <widget class="QStatusBar" name="statusbar"/>
+
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
